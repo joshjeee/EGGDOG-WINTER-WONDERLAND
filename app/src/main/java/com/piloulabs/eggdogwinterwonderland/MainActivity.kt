@@ -2,6 +2,7 @@ package com.piloulabs.eggdogwinterwonderland
 
 import android.app.Activity
 import android.graphics.Color
+import android.util.Log
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
@@ -44,6 +45,11 @@ class MainActivity : Activity() {
         if (player != null) return
         player = ExoPlayer.Builder(this).build().also { exo ->
             playerView?.player = exo
+            exo.addListener(object : Player.Listener {
+                override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                    Log.e("EggdogPlayer", "Video playback failed", error)
+                }
+            })
             exo.repeatMode = Player.REPEAT_MODE_ONE
             exo.setMediaItem(MediaItem.fromUri("asset:///eggdog_winter_wonderland.mp4"))
             exo.prepare()
