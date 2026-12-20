@@ -30,6 +30,12 @@ jobs:
           if grep -q "git-lfs.github.com/spec/v1" app/src/main/assets/eggdog_winter_wonderland.mp4; then
             echo "LFS media object is not uploaded yet"; exit 1
           fi
+      - name: Extract soundtrack for independent looping
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -y -i app/src/main/assets/eggdog_winter_wonderland.mp4 -map 0:a:0 -vn -codec:a libmp3lame -q:a 2 app/src/main/assets/eggdog_winter_wonderland.mp3
+          test -s app/src/main/assets/eggdog_winter_wonderland.mp3
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
