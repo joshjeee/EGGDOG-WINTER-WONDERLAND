@@ -7,7 +7,7 @@ Welcome to Eggdog Winter Wonderland, a relaxing winter experience designed to br
 
 Watch Eggdog enjoy a peaceful winter wonderland, surrounded by a beautiful snowy atmosphere and accompanied by festive background music. Sit back, relax, and let the winter scenery turn your TV into a cozy seasonal escape.
 
-Disclaimer
+(b)Disclaimer(/b)
 
 Eggdog Winter Wonderland is an independent fan-made project. Characters and music belong to their respective owners. Pilou Labs does not claim ownership or affiliation. This app was developed with the assistance of OpenAI ChatGPT.
 
