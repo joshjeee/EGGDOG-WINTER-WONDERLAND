@@ -9,7 +9,7 @@ Watch Eggdog enjoy a peaceful winter wonderland, surrounded by a beautiful snowy
 
 **Disclaimer**
 
-Eggdog Winter Wonderland is an independent fan-made project. **Characters and music belong to their respective owners**. Pilou Labs does not claim ownership or affiliation. This app was developed with the assistance of OpenAI ChatGPT.
+Eggdog Winter Wonderland is an independent fan-made project. ***Characters and music belong to their respective owners***. Pilou Labs does not claim ownership or affiliation. This app was developed with the assistance of OpenAI ChatGPT.
 
-Owner of the video :https://www.youtube.com/@zamsire/videos
-Music :  Nat King Cole : Deck the Halls
+**Owner of the video :https://www.youtube.com/@zamsire/videos
+Music :  Nat King Cole : Deck the Halls**
