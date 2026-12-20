@@ -47,8 +47,6 @@ class MainActivity : Activity() {
     private fun initializePlayers() {
         if (videoPlayer != null && audioPlayer != null) return
 
-        val mediaItem = MediaItem.fromUri("asset:///eggdog_winter_wonderland.mp4")
-
         videoPlayer = ExoPlayer.Builder(this).build().also { exo ->
             playerView?.player = exo
             exo.trackSelectionParameters = exo.trackSelectionParameters
@@ -61,7 +59,7 @@ class MainActivity : Activity() {
                 }
             })
             exo.repeatMode = Player.REPEAT_MODE_ONE
-            exo.setMediaItem(mediaItem)
+            exo.setMediaItem(MediaItem.fromUri("asset:///eggdog_winter_wonderland.mp4"))
             exo.prepare()
         }
 
@@ -76,7 +74,7 @@ class MainActivity : Activity() {
                 }
             })
             exo.repeatMode = Player.REPEAT_MODE_ONE
-            exo.setMediaItem(mediaItem)
+            exo.setMediaItem(MediaItem.fromUri("asset:///eggdog_winter_wonderland.mp3"))
             exo.prepare()
         }
 
