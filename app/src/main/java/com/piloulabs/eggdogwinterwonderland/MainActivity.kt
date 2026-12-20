@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
@@ -14,13 +15,15 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 
 class MainActivity : Activity() {
-    private var player: ExoPlayer? = null
+    private var videoPlayer: ExoPlayer? = null
+    private var audioPlayer: ExoPlayer? = null
     private var playerView: PlayerView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         hideSystemUi()
+
         val root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         playerView = PlayerView(this).apply {
             useController = false
@@ -30,7 +33,7 @@ class MainActivity : Activity() {
         }
         root.addView(playerView)
         setContentView(root)
-        initializePlayer()
+        initializePlayers()
     }
 
     @Suppress("DEPRECATION")
@@ -41,39 +44,67 @@ class MainActivity : Activity() {
             View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
     }
 
-    private fun initializePlayer() {
-        if (player != null) return
-        player = ExoPlayer.Builder(this).build().also { exo ->
+    private fun initializePlayers() {
+        if (videoPlayer != null && audioPlayer != null) return
+
+        val mediaItem = MediaItem.fromUri("asset:///eggdog_winter_wonderland.mp4")
+
+        videoPlayer = ExoPlayer.Builder(this).build().also { exo ->
             playerView?.player = exo
+            exo.trackSelectionParameters = exo.trackSelectionParameters
+                .buildUpon()
+                .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
+                .build()
             exo.addListener(object : Player.Listener {
                 override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                    Log.e("EggdogPlayer", "Video playback failed", error)
+                    Log.e("EggdogVideo", "Video playback failed", error)
                 }
             })
             exo.repeatMode = Player.REPEAT_MODE_ONE
-            exo.setMediaItem(MediaItem.fromUri("asset:///eggdog_winter_wonderland.mp4"))
+            exo.setMediaItem(mediaItem)
             exo.prepare()
-            exo.playWhenReady = true
         }
+
+        audioPlayer = ExoPlayer.Builder(this).build().also { exo ->
+            exo.trackSelectionParameters = exo.trackSelectionParameters
+                .buildUpon()
+                .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                .build()
+            exo.addListener(object : Player.Listener {
+                override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                    Log.e("EggdogAudio", "Audio playback failed", error)
+                }
+            })
+            exo.repeatMode = Player.REPEAT_MODE_ONE
+            exo.setMediaItem(mediaItem)
+            exo.prepare()
+        }
+
+        videoPlayer?.playWhenReady = true
+        audioPlayer?.playWhenReady = true
     }
 
     override fun onStart() {
         super.onStart()
         hideSystemUi()
-        initializePlayer()
-        playerView?.player = player
-        player?.playWhenReady = true
+        initializePlayers()
+        playerView?.player = videoPlayer
+        videoPlayer?.playWhenReady = true
+        audioPlayer?.playWhenReady = true
     }
 
     override fun onStop() {
-        player?.playWhenReady = false
+        videoPlayer?.playWhenReady = false
+        audioPlayer?.playWhenReady = false
         super.onStop()
     }
 
     override fun onDestroy() {
         playerView?.player = null
-        player?.release()
-        player = null
+        videoPlayer?.release()
+        audioPlayer?.release()
+        videoPlayer = null
+        audioPlayer = null
         super.onDestroy()
     }
 }
