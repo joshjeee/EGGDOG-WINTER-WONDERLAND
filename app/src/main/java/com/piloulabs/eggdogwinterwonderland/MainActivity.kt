@@ -48,6 +48,8 @@ class MainActivity : Activity() {
         if (videoPlayer != null && audioPlayer != null) return
 
         videoPlayer = ExoPlayer.Builder(this).build().also { exo ->
+            // The video must always be completely silent; music is played by the separate audio player.
+            exo.volume = 0f
             playerView?.player = exo
             exo.trackSelectionParameters = exo.trackSelectionParameters
                 .buildUpon()
@@ -74,7 +76,8 @@ class MainActivity : Activity() {
                 }
             })
             exo.repeatMode = Player.REPEAT_MODE_ONE
-            exo.setMediaItem(MediaItem.fromUri("asset:///eggdog_winter_wonderland.mp3"))
+            exo.volume = 1f
+            setMediaItem(MediaItem.fromUri("asset:///eggdog_deck_the_halls_seamless_loop.mp3"))
             exo.prepare()
         }
 
