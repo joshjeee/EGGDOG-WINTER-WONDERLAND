@@ -8,6 +8,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.media3.common.C
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
@@ -70,6 +71,13 @@ class MainActivity : Activity() {
                 .buildUpon()
                 .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
                 .build()
+            exo.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(C.USAGE_MEDIA)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+                    .build(),
+                true
+            )
             exo.addListener(object : Player.Listener {
                 override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                     Log.e("EggdogAudio", "Audio playback failed", error)
@@ -77,7 +85,7 @@ class MainActivity : Activity() {
             })
             exo.repeatMode = Player.REPEAT_MODE_ONE
             exo.volume = 1f
-            setMediaItem(MediaItem.fromUri("asset:///eggdog_deck_the_halls_seamless_loop.mp3"))
+            exo.setMediaItem(MediaItem.fromUri("asset:///eggdog_deck_the_halls_seamless_loop.mp3"))
             exo.prepare()
         }
 
